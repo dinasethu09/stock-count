@@ -83,11 +83,29 @@ h1 #dtitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space
  footer button{min-width:0}
  .card{padding:14px}
 }
+
+/* ---- v4: login ---- */
+.loginbox{padding:18px 16px;max-width:420px;margin:0 auto}
+.loginbox label{display:block;font-size:13px;margin:12px 0 4px;color:#445}
+.loginbox input{width:100%;padding:12px;border:1px solid #9db3c8;border-radius:8px;font-size:16px;background:#fff}
+.loginbox button{width:100%;margin-top:14px}
+.loginbox .o{background:#fff;color:#0A5C8F;border:1px solid #0A5C8F}
+.loginbox .sm{font-size:12px;color:#667;margin-top:8px}.loginbox .err{color:#b3261e;font-size:13px}
+.hb .gear{font-size:22px;padding:0 8px}
+.card button.ed{background:#e8f1f9;color:#0A5C8F;font-size:14px;padding:6px 14px}
 </style></head><body>
 
-<section id="home">
-<header><h1><span>Stock Count</span><button class="gear" id="adminbtn" aria-label="Admin">⚙</button></h1>
-<div class="sub">Your count documents</div></header>
+<section id="login" hidden>
+<header><h1><span>Stock Count</span></h1><div class="sub">Log in to start</div></header>
+<div class="loginbox"><label>Username</label><input type="text" id="lg_u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+<label>Password</label><input type="password" id="lg_p" autocomplete="current-password">
+<button id="lg_go">Log in</button><button class="o" id="lg_srv">Server settings</button>
+<div class="sm err" id="lg_msg"></div><div class="sm" style="text-align:center;margin-top:18px">App version 4.0</div></div>
+</section>
+
+<section id="home" hidden>
+<header><h1><span>Stock Count</span><span class="hb"><button class="gear" id="syncbtn" aria-label="Sync">⟳</button><button class="gear" id="adminbtn" aria-label="Menu">⚙</button></span></h1>
+<div class="sub" id="who"></div></header>
 <div class="homebar"><button id="newdoc">+ New count</button><button id="masterbtn" class="o">Master report</button></div>
 <div id="doclist"></div>
 </section>
@@ -12893,7 +12911,36 @@ var qrcode = function() {
 </script><script>(function(){
 'use strict';
 var SAMPLE=[["800.100.12.6","DN100 S1 UPVC PRESSURE PIPES PN12 6M SE","NOS","UPVC Pressure Pipes"],["800.15.15.3","DN15 S1 UPVC PRESSURE PIPES PN15 3M SE","NOS","UPVC Pressure Pipes"],["800.150.12.6","DN150 S1 UPVC PRESSURE PIPES PN12 6M SE","NOS","UPVC Pressure Pipes"],["800.20.15.3","DN20 S1 UPVC PRESSURE PIPES PN15 3M","NOS","UPVC Pressure Pipes"],["800.40.12.3","DN40 S1 UPVC PRESSURE PIPES PN12 3M SE","NOS","UPVC Pressure Pipes"],["800.80.12.6","DN80 S1 UPVC PRESSURE PIPES PN12 6M","NOS","UPVC Pressure Pipes"],["PP 40 CL9 SE 58","DN40 S1 UPVC PRESSURE PIPE PN9 5.8 SE","NOS","UPVC Pressure Pipes"],["PP 50 CL12 RRJ 58","DN50 S1 UPVC PRESSURE PIPES PN12 5.8M RRJ","NOS","UPVC Pressure Pipes"],["PP 50 CL9 RRJ 58","DN50 S1 UPVC PRESSURE PIPES PN9 5.8M RRJ","NOS","UPVC Pressure Pipes"],["PP 80 CL9 RRJ 58","DN80 S1 UPVC PRESSURE PIPE PN9 5.8M RRJ","NOS","UPVC Pressure Pipes"],["PP 80 CL9 SE 58","DN80 S1 UPVC PRESSURE PIPE PN9 5.8M SE","NOS","UPVC Pressure Pipes"],["PP100CL1258","DN100 S1 UPVC PRESSURE PIPES PN12 5.8M SE","NOS","UPVC Pressure Pipes"],["PP100CL12RRJ58","DN100 S1 UPVC PRESSURE PIPES PN12 5.8M RRJ","NOS","UPVC Pressure Pipes"],["PP100CL15RRJ58","DN100 UPVC PRESSURE PIPE PN15 RRJ 5.8M","LTH","UPVC Pressure Pipes"],["PP100CL958","DN100 S1 UPVC PRESSURE PIPES PN9 5.8M SE","NOS","UPVC Pressure Pipes"],["PP150CL12SE58","DN150 S1 UPVC PRESSURE PIPE PN12 5.8M SE","NOS","UPVC Pressure Pipes"],["PP150CL6SE58","DN150 UPVC PRESSURE PIPE PN6 SCJ 5.8M","LTH","UPVC Pressure Pipes"],["PP150CL9SE58","DN150 S1 UPVC PRESSURE PIPES PN9 5.8M SE","NOS","UPVC Pressure Pipes"],["PP15CL15","DN15 S1 UPVC PRESSURE PIPES PN15 X 1M","NOS","UPVC Pressure Pipes"],["PP15CL1558","DN15 S1 UPVC PRESSURE PIPES PN15 5.8M SE","NOS","UPVC Pressure Pipes"],["PP175CL9SE58","DN175 S1 UPVC PRESSURE PIPE PN9 5.8M SE","NOS","UPVC Pressure Pipes"],["PP20CL15","DN20 S1 UPVC PRESSURE PIPES PN15 X 1M","NOS","UPVC Pressure Pipes"],["PP20CL1558","DN20 S1 UPVC PRESSURE PIPES PN15 5.8M SE","NOS","UPVC Pressure Pipes"],["PP25CL1258","DN25 S1 UPVC PRESSURE PIPES PN12 5.8M SE","NOS","UPVC Pressure Pipes"],["PP25CL15","DN25 S1 UPVC PRESSURE PIPES PN15 X 1M","NOS","UPVC Pressure Pipes"],["PP25CL1558","DN25 S1 UPVC PRESSURE PIPES PN15 5.8M SE","NOS","UPVC Pressure Pipes"],["PP32CL1258","DN32 S1 UPVC PRESSURE PIPES PN12 5.8M SE","NOS","UPVC Pressure Pipes"],["PP40CL1258","DN40 S1 UPVC PRESSURE PIPES PN12 5.8M SE","NOS","UPVC Pressure Pipes"],["PP50CL1258","DN50 S1 UPVC PRESSURE PIPES PN12 5.8M SE","NOS","UPVC Pressure Pipes"],["PP50CL15RRJ58","DN50 UPVC PRESSURE PIPE PN15 RRJ 5.8M","NOS","UPVC Pressure Pipes"],["PP50CL9RRJ","DN50 S1 UPVC PRESSURE PIPES PN9 5.6M RRJ","NOS","UPVC Pressure Pipes"],["PP50CL9SE58","DN50 S1 UPVC PRESSURE PIPES PN9 5.8M SE","NOS","UPVC Pressure Pipes"],["PP65CL9SE58","DN65 S1 UPVC PRESSURE PIPE PN9 5.8M SE","NOS","UPVC Pressure Pipes"],["PP80CL1258","DN80 S1 UPVC PRESSURE PIPES PN12 5.8M SE","NOS","UPVC Pressure Pipes"],["PP80CL1258RRJ","DN80 S1 UPVC PRESSURE PIPES PN12 5.8M RRJ","NOS","UPVC Pressure Pipes"],["PP80CL15RRJ58","DN80 UPVC PRESSURE PIPE PN15 RRJ 5.8M","NOS","UPVC Pressure Pipes"],["PP80CL9RRJ","DN80 S1 UPVC PRESSURE PIPES PN9 5.6M RRJ","NOS","UPVC Pressure Pipes"],["PP80CL9SE58","DN80 S1 UPVC PRESSURE PIPES PN9 5.8M SE","NOS","UPVC Pressure Pipes"],["PMB 100 PN12 RRJ 58","DN100 S2 MPVC PRESSURE PIPES PN12 5.8 RRJ","NOS","MPVC Pressure Pipes"],["PMB 150 PN12 RRJ 58","DN150 S2 MPVC PRESSURE PIPES PN12 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMB 200 PN12 RRJ 58","DN200 S2 MPVC PRESSURE PIPES PN12 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMB 200 PN16 RRJ 58","DN200 S2 MPVC PRESSURE PIPES PN16 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMB 225 PN12 RRJ 58","DN225 S2 MPVC PRESSURE PIPES PN12 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMB 225 PN16 RRJ 58","DN225 S2 MPVC PRESSURE PIPES PN16 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMB 250 PN12 RRJ 58","DN250 S2 MPVC PRESSURE PIPES PN12 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMB 250 PN16 RRJ 58","DN250 S2 MPVC PRESSURE PIPES PN16 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMB100PN1656","DN100 S2 MPVC PRESSURE PIPE PN16 5.6M RRJ","NOS","MPVC Pressure Pipes"],["PMB100PN1658","DN100 S2 MPVC PRESSURE PIPE PN16 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMB150PN1656","DN150 S2 MPVC PRESSURE PIPES PN16 5.6M RRJ","NOS","MPVC Pressure Pipes"],["PMB150PN1658","DN150 S2 MPVC PRESSURE PIPE PN16 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMB250PN1656","DN250 S2 MPVC PRESSURE PIPES PN16 5.6M RRJ","NOS","MPVC Pressure Pipes"],["PMB300PN1658","DN300 S2 MPVC PRESSURE PIPE PN16 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMB375PN1658","DN375 S2 MPVC PRESSURE PIPES PN16 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMW 100 PN12 RRJ 58","DN100 S1 MPVC PRESSURE PIPES PN12 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMW 100 PN15 RRJ 58","DN100 S1 MPVC PRESSURE PIPES PN15 58M RRJ","NOS","MPVC Pressure Pipes"],["PMW 150 PN12 RRJ 58","DN150 S1 MPVC PRESSURE PIPES PN12 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMW 150 PN15 RRJ 58","DN150 S1 MPVC PRESSURE PIPES PN15 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMW 150 PN9 RRJ 58","DN150 S1 MPVC PRESSURE PIPES PN9 58M RRJ","NOS","MPVC Pressure Pipes"],["PMW 200 PN12 RRJ 58","DN200 S1 MPVC PRESSURE PIPE PN12 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMW 225 15 RRJ 5.8","DN225 S1 MPVC PRESSURE PIPE PN15 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMW 300 PN12 RRJ 58","DN300 S1 MPVC PRESSURE PIPE PN12 5.8M RRJ","NOS","MPVC Pressure Pipes"],["PMW150PN1556","DN150 S1 MPVC PRESSURE PIPES PN15 5.6M RRJ","NOS","MPVC Pressure Pipes"],["PMW375PN1258","DN375 SI MPVC PRESSURE PIPE PN12 5.8M RRJ","NOS","MPVC Pressure Pipes"],["100.100.3","DN100 UPVC DWV PIPES 3M SE","NOS","DWV Pipes"],["100.100.6SN6","DN100 UPVC DWV SN6 PIPES 6M SE","NOS","DWV Pipes"],["100.150.6SN4","DN150 UPVC DWV SN4 PIPES 6M SE","NOS","DWV Pipes"],["100.150.SN16.LR.6","DN150 UPVC DWV SN16 LOCK RING PIPE 6M","NOS","DWV Pipes"],["100.225.6SN4","DN225 UPVC DWV SN4 PIPES 6M SE","NOS","DWV Pipes"],["100.225.SN16.LR.6","DN225 UPVC DWV SN16 LOCK RING PIPE 6M","NOS","DWV Pipes"],["100.32.3","DN32 UPVC DWV PIPES 3M SE","NOS","DWV Pipes"],["100.375.SN16.LR.6","DN375 UPVC DWV SN16 LOCK RING PIPE 6M","NOS","DWV Pipes"],["100.40.3","DN40 UPVC DWV PIPES 3M SE","NOS","DWV Pipes"],["100.50.3","DN50 UPVC DWV PIPES 3M SE","NOS","DWV Pipes"],["100.50.6","DN50 UPVC DWV PIPES 6M","NOS","DWV Pipes"],["100.80.3","DN80 UPVC DWV PIPES 3M SE","NOS","DWV Pipes"],["100.80.6","DN80 UPVC DWV PIPES 6M SE","NOS","DWV Pipes"],["DWV1001","DN100 UPVC DWV SN6 1M","NOS","DWV Pipes"],["DWV401","DN40 UPVC DWV SN6 1M","NOS","DWV Pipes"],["DWV501","DN50 UPVC DWV SN6 1M","NOS","DWV Pipes"],["PW 100 SN16 5.8 RRJ","DN100 DWV PIPE SN16 5.8M RRJ","NOS","DWV Pipes"],["PW 100 SN6 RRJ 58","DN100 UPVC DWV PIPES SN6 5.8M RRJ","NOS","DWV Pipes"],["PW 150 SN4 RRJ 58","DN150 UPVC DWV PIPES SN4 5.8 RRJ","NOS","DWV Pipes"],["PW 225 SN4 RRJ 58","DN225 UPVC DWV PIPES SN4 5.8 RRJ","NOS","DWV Pipes"],["PW 225 SN4 SCJ 58","DN225 UPVC DWV SN4 PIPES 5.8M SCJ","NOS","DWV Pipes"],["PW 300 SN4 RRJ 58","DN300 UPVC DWV PIPE SN4 5.8 RRJ","NOS","DWV Pipes"],["PW 300 SN4 SCJ 58","DN300 UPVC DWV SN4 PIPES 5.8M SCJ","NOS","DWV Pipes"],["PW 300 SN8 RRJ 58","DN300 UPVC DWV PIPES SN8 5.8 RRJ","NOS","DWV Pipes"],["PW100 58 ECO PIPE","DN100 PVC ECO-FRIENDLY RECYCLABLE PIPE 5.8M","NOS","DWV Pipes"],["PW10058","DN100 UPVC DWV PIPES SN6 5.8M SE","NOS","DWV Pipes"],["PW10058RRJ","DN100 UPVC DWV PIPE SN10 5.8M RRJ","NOS","DWV Pipes"],["PW150","DN150 UPVC DWV PIPES SN4 5.6M SE","NOS","DWV Pipes"],["PW150 58 ECO PIPE","DN150 PVC ECO-FRIENDLY RECYCLABLE PIPE 5.8M","NOS","DWV Pipes"],["PW150 SN16 RRJ 58","DN150 UPVC DWV PIPE SN16 5.8M RRJ","NOS","DWV Pipes"],["PW15058","DN150 UPVC DWV PIPES SN4 5.8M SE","NOS","DWV Pipes"],["PW150RRJ.SN858","DN150 UPVC DWV PIPES SN8 5.8M RRJ","NOS","DWV Pipes"],["PW17558","DN175 UPVC DWV PIPES SN4 SCJ 5.8M","NOS","DWV Pipes"],["PW3258","DN32 UPVC DWV PIPES 5.8M SE","NOS","DWV Pipes"],["PW4058","DN40 UPVC DWV PIPES 5.8M SE","NOS","DWV Pipes"],["PW50 58 ECO PIPE","DN50 PVC ECO PIPE FRIENDLY RECYCLABLE PIPE 5.8M","NOS","DWV Pipes"],["PW5058","DN50 UPVC DWV PIPES 5.8M SE","NOS","DWV Pipes"],["PW8058","DN80 UPVC DWV PIPES 5.8M SE","NOS","DWV Pipes"],["700.90.3","DN90 UPVC STORMWATER SN4 PIPES 3M SE","NOS","Stormwater Pipes"],["PSW 100 SN4 SE 58","DN100 UPVC STORMWATER PIPES SN4 5.8 SE","NOS","Stormwater Pipes"],["PSW 225 SN10 RRJ 58","DN225 UPVC STORMWATER PIPES SN10 5.8M RRJ","NOS","Stormwater Pipes"],["PSW 225 SN4 RRJ 58","DN225 UPVC STORMWATER PIPES SN4 5.8M RRJ","NOS","Stormwater Pipes"],["PSW 300 SN4 RRJ 58","DN300 UPVC STORMWATER PIPES SN4 5.8M RRJ","NOS","Stormwater Pipes"],["PSW 375 SN10 RRJ 58","DN375 UPVC STORMWATER PIPES SN10 5.8M RRJ","NOS","Stormwater Pipes"],["PSW 375 SN4 RRJ 58","DN375 UPVC STORMWATER PIPES SN4 5.8M RRJ","NOS","Stormwater Pipes"],["PSW 90 SN4 SE 58","DN90 UPVC STORMWATER PIPES SN4 5.8 SE","NOS","Stormwater Pipes"],["PSW150SN458","DN150 UPVC STORMWATER PIPES SN4 5.8M SE","NOS","Stormwater Pipes"],["PD80PE","DN80 UPVC DOWNPIPE 1M","NOS","Downpipes"],["PD80PE3","DN80 UPVC DOWNPIPE 3M","NOS","Downpipes"],["PD80PE58","DN80 UPVC DOWNPIPE 5.8M","NOS","Downpipes"],["RPD80.3.SOE","DN80 UPVC DOWNPIPE 3M SE","NOS","Downpipes"],["420.40.4","DN40 UPVC ORANGE CONDUIT MD 4M + SE","NOS","Conduit"],["420.50.4","DN50 UPVC ORANGE CONDUIT MD 4M + SE","NOS","Conduit"],["431.50.4","DN50 UPVC ORANGE CONDUIT HD 4M SE","NOS","Conduit"],["PGEC16MD","DN16 UPVC GREY CONDUIT MD 4M SE","NOS","Conduit"],["PGEC20MD","DN20 UPVC GREY CONDUIT MD 4M SE","NOS","Conduit"],["PGEC25MD","DN25 UPVC GREY CONDUIT MD 4M SE","NOS","Conduit"],["PGEC32MD","DN32 UPVC GREY CONDUIT MD 4M SE","NOS","Conduit"],["PGEC40MD","DN40 UPVC GREY CONDUIT MD 4M SE","NOS","Conduit"],["PGEC50MD","DN50 UPVC GREY CONDUIT MD 4M SE","NOS","Conduit"],["PGECC16 - 50","DN16 PVC GREY CORRUGATED CONDUIT X 50M","NOS","Conduit"],["PGECC20","DN20 PVC GREY CORRUGATED CONDUIT 50M","NOS","Conduit"],["PGECC25","DN25 PVC GREY CORRUGATED CONDUIT 50M","NOS","Conduit"],["PGECC32 - 25","DN32 PVC GREY CORRUGATED CONDUIT X 25 M","NOS","Conduit"],["PGECC40 - 25","DN40 PVC GREY CORRUGATED CONDUIT X 25M","NOS","Conduit"],["PGECC50 - 25","DN50 PVC GREY CORRUGATED CONDUIT X 25M","NOS","Conduit"],["PGECC63 - 25","DN63 PVC GREY CORRUGATED CONDUIT X 25M","NOS","Conduit"],["PGUVEC25HD","DN25 UPVC GREY SOLAR CONDUIT HD 4M SE","NOS","Conduit"],["PGUVEC32HD","DN32 UPVC GREY SOLAR CONDUIT HD 4M + SE","NOS","Conduit"],["POEC 100 HD 58","DN100 UPVC ORANGE CONDUIT HD 5.8M SE","NOS","Conduit"],["POEC 150 HD 58","DN150 UPVC ORANGE CONDUIT HD 5.8M","NOS","Conduit"],["POEC 50 HD 58","DN50 UPVC ORANGE CONDUIT HD 5.8M SE","NOS","Conduit"],["POEC 80 HD 58","DN80 UPVC ORANGE CONDUIT HD 5.8M SE","NOS","Conduit"],["POEC20HD","DN20 UPVC ORANGE CONDUIT HD 4M SE","NOS","Conduit"],["POEC20MD","DN20 UPVC ORANGE CONDUIT MD 4M SE","NOS","Conduit"],["POEC25HD","DN25 UPVC ORANGE CONDUIT HD 4M SE","NOS","Conduit"],["POEC25MD","DN25 UPVC ORANGE CONDUIT MD 4M SE","NOS","Conduit"],["POEC32HD","DN32 UPVC ORANGE CONDUIT HD 4M SE","NOS","Conduit"],["POEC32MD","DN32 UPVC ORANGE CONDUIT MD 4M SE","NOS","Conduit"],["POEC40HD","DN40 UPVC ORANGE CONDUIT HD 4M SE","NOS","Conduit"],["POEC40MD","DN40 UPVC ORANGE CONDUIT MD 4M SE","NOS","Conduit"],["POEC50HD","DN50 UPVC ORANGE CONDUIT HD 4M SE","NOS","Conduit"],["POEC50MD","DN50 UPVC ORANGE CONDUIT MD 4M SE","NOS","Conduit"],["POEC63HD","DN63 UPVC ORANGE CONDUIT HD 4M SE","NOS","Conduit"],["FOC025MD01","ORANGE CONDUIT 25MM MD BEND - FAB","NOS","Conduit Fittings"],["FOSB100HD","ORANGE CONDUIT 100MM HD 90 DEG SWEEP - M/C","NOS","Conduit Fittings"],["FOSB20MD","ORANGE CONDUIT 20MM MD 90 DEG SWEEP - M/C","NOS","Conduit Fittings"],["FOSB25MD","ORANGE CONDUIT 25MM MD 90 DEG SWEEP - M/C","NOS","Conduit Fittings"],["FOSB40HD","ORANGE CONDUIT 40MM HD 90 DEG SWEEP - M/C","NOS","Conduit Fittings"],["FOSB80HD","ORANGE CONDUIT 80MM HD 90 DEG SWEEP - M/C","NOS","Conduit Fittings"],["110.100.6","DN100 UPVC ORANGE CABLE DUCT MD 6M SE","NOS","Cable & Telecom Ducts"],["110.150.6.0","DN150 UPVC ORANGE CABLE DUCT MD 6.0M SE","NOS","Cable & Telecom Ducts"],["110.32.6","DN32 UPVC ORANGE CABLE DUCT 6M SE","NOS","Cable & Telecom Ducts"],["110.50.6","DN50 UPVC ORANGE CABLE DUCT MD 6M SE","NOS","Cable & Telecom Ducts"],["110.65.6","DN65 UPVC ORANGE CABLE DUCT 6M SE","NOS","Cable & Telecom Ducts"],["110.80.6","DN80 UPVC ORANGE CABLE DUCT 6M SE","NOS","Cable & Telecom Ducts"],["111.100.6","DN100 UPVC ORANGE CABLE DUCT HD 6M SE","NOS","Cable & Telecom Ducts"],["111.150.6","DN150 UPVC ORANGE CABLE DUCT HD 6M SE","NOS","Cable & Telecom Ducts"],["111.40.6","DN40 UPVC ORANGE CABLE DUCT HD 6M SE","NOS","Cable & Telecom Ducts"],["2800.100.6GN.RRJ","100MM CHORUS DUCT GREEN RRJ 6.0M OVERALL","NOS","Cable & Telecom Ducts"],["2800.20.6GN","20MM CHORUS DUCT GREEN SCJ 6.0M OVERALL","NOS","Cable & Telecom Ducts"],["2800.50.6GN.RRJ","50MM CHORUS DUCT GREEN RRJ 6.0M OVERALL","NOS","Cable & Telecom Ducts"],["PTDG 50 58","DN50 UPVC GREEN TELECOM DUCTS 5.8 SE","NOS","Cable & Telecom Ducts"],["PTDG100 58","DN100 UPVC GREEN TELECOM DUCTS 5.8M SE","NOS","Cable & Telecom Ducts"],["PTDW100 58","DN100 UPVC WHITE TELECOM DUCTS 5.8M SE","NOS","Cable & Telecom Ducts"],["PTDW5058","DN50 UPVC WHITE TELECOM DUCTS 5.8M SE","NOS","Cable & Telecom Ducts"],["PC110 100 SDR13.6","DN110 PE100 BLACK DUCT SDR13.6 X 100M","COIL","PE Pipes"],["PC20","20MM THICK RURAL PE PIPE 150M","NOS","PE Pipes"],["PC25","25MM THICK RURAL PE PIPE 150M","NOS","PE Pipes"],["PC32","32MM THIN RURAL PE PIPE 150M","NOS","PE Pipes"],["PC32THK","32MM THICK RURAL PE PIPE 150M","NOS","PE Pipes"],["PC40","40MM THIN RURAL PE PIPE 100M","NOS","PE Pipes"],["PC50","50MM THIN RURAL PE PIPE 100M","NOS","PE Pipes"],["PE 220 160  16 11.8","DN160 S1 BLACK PE PIPE WITH RED STRIPES PN16 X 11.8M","COIL","PE Pipes"],["PE110 125 50 GRN","DN110 BLACK PIPE WITH GREEN STRIPES PN12.5 X 50M","COIL","PE Pipes"],["PE110 125 50 ORG","DN110 BLACK PIPE WITH ORANGE STRIPES PN12.5 X 50M","NOS","PE Pipes"],["PE220 50 125 100","DN50 BLACK PIPE WITH RED STRIPES PN12.5 X 100M","NOS","PE Pipes"],["PE240 110 16 100","DN110 S1 PE PIPE WITH BLUE STRIPES PN16 SDR 11 AS/NZS 4130 100M","COIL","PE Pipes"],["PE240 110 16 150","DN110 S1 PE PIPE WITH BLUE STRIPES PN16 SDR11 AS/NZS 4130 X 150M","COIL","PE Pipes"],["PE240 110 16 50","DN110 S1 PE PIPES WITH BLUE STRIPES PN16 SDR 11 AS/NZS 4130 50M","COIL","PE Pipes"],["PE240 110 16 8","DN110 S1 PE PIPES WITH BLUE STRIPES PN16 SDR 11 X 8M","NOS","PE Pipes"],["PE240 16 125 150","DN16 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 150M","NOS","PE Pipes"],["PE240 160 125 11.8","DN160 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/ NZS 4130 X 11.8M","NOS","PE Pipes"],["PE240 160 16 11.8","DN160 S1 PE PIPE WITH BLUE STRIPES PN16 AS/ NZS 4130 X 11.8M","NOS","PE Pipes"],["PE240 20 125 100","DN20 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 100M","NOS","PE Pipes"],["PE240 20 125 150","DN20 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 150M","NOS","PE Pipes"],["PE240 20 125 50","DN20 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 50M","NOS","PE Pipes"],["PE240 20 16 150","DN20 S1 PE PIPE WITH BLUE STRIPES PN16 SDR 11 AS/NZS 4130 150M","COIL","PE Pipes"],["PE240 200 16 11.8M","DN200 S1 PE PIPE WITH BLUE STRIPE PN16 AS/NZS 4130 X 11.8M","NOS","PE Pipes"],["PE240 25 10 150","DN25 S1 PE PIPE WITH BLUE STRIPES PN10 AS/NZS 4130 150M","COIL","PE Pipes"],["PE240 25 125 100","DN25 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 100M","NOS","PE Pipes"],["PE240 25 125 150","DN25 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 150M","NOS","PE Pipes"],["PE240 25 125 50","DN25 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 50M","NOS","PE Pipes"],["PE240 25 16 100","DN25 S1 PE BLACK/BLUE STRIPE PIPE PN16 AS/NZS 4130 100M","COIL","PE Pipes"],["PE240 25 16 150","DN25 S1 PE BLACK/BLUE STRIPE PIPE PN16 AS/NZS 4130 150M","COIL","PE Pipes"],["PE240 250 16 11.8","DN250 S1 PIPE WITH BLUE STRIPES PN16 X 11.8M","NOS","PE Pipes"],["PE240 315 125 11.8","DN315 S1 PE PIPE WITH BLUE STRIPES PN12.5 X 11.8M","NOS","PE Pipes"],["PE240 315 16 11.8","DN315 S1 PE PIPE WITH BLUE STRIPE PN16 SDR11 X 11.8M","NOS","PE Pipes"],["PE240 32 125 100","DN32 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 100M","NOS","PE Pipes"],["PE240 32 125 150","DN32 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 150M","NOS","PE Pipes"],["PE240 32 125 50","DN32 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 50M","NOS","PE Pipes"],["PE240 40 10 100","DN40 S1 PE PIPE WITH BLUE STRIPES PN10 X 100M","NOS","PE Pipes"],["PE240 40 125 100","DN40 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 100M","NOS","PE Pipes"],["PE240 40 125 50","DN40 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 50M","NOS","PE Pipes"],["PE240 40 16 100","DN40 S1 PE PIPE WITH BLUE STRIPES PN16 SDR11 X 100M","NOS","PE Pipes"],["PE240 50 125 100","DN50 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 100M","NOS","PE Pipes"],["PE240 50 16 100","DN50 S1 PE PIPE WITH BLUE STRIPES PN16 AS/NZS 4130 100M","NOS","PE Pipes"],["PE240 500 16 11.8","DN500 S1 PE PIPE BLACK WITH BLUE STRIPES PN16 X 11.8M","LTH","PE Pipes"],["PE240 560 25 13","DN560 S1 PE PIPE WITH BLUE STRIPES PN25 AS/NZS 4130 X 13M","NOS","PE Pipes"],["PE240 63 125 100","DN63 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 100M","NOS","PE Pipes"],["PE240 630 16 11.8","DN630 S1 PE PIPE WITH BLUE STRIPES PN16 X 11.8M","NOS","PE Pipes"],["PE240 75 125 100","DN75 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 100M","NOS","PE Pipes"],["PE240 75 125 150","DN75 S1 PE PIPE WITH BLUE STRIPE PN12.5 AS/NZS 4130 150","COIL","PE Pipes"],["PE240 90 125 100","DN90 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 100M","COIL","PE Pipes"],["PE240 90 125 50","DN90 S1 PE PIPE WITH BLUE STRIPES PN12.5 AS/NZS 4130 50M","NOS","PE Pipes"],["PE240 90 16 50","DN90 S1 PE PIPE WITH BLUE STRIPE PN16 SDR11 AS/NZS 4130 X 50M","COIL","PE Pipes"],["PE24045016118","DN450 S1 PE PIPE WITH BLUE STRIPES PN16 AS/NZS 4130 11.8M","NOS","PE Pipes"],["PE260 110 16 100","DN110 S1 PE PIPE WITH BROWN STRIPES PN16 SDR 11 AS/NZS 4130 100M","COIL","PE Pipes"],["PE260 63 125 100","DN63 S1 PE PIPE WITH BROWN STRIPES PN12.5 AS/NZS 4130 100M","NOS","PE Pipes"],["PE280 315 125 11.8","DN315 S1 PE PIPE Black/Cream stripes PN12.5 x 11.8m","NOS","PE Pipes"],["PE280 50 125 100","DN50 S1 PE PIPE BLACK WITH CREAM STRIPES SDR13.6 X 100M","NOS","PE Pipes"],["PE280 63 125 100","DN63 S1 PE PIPE BLACK WITH CREAM STRIPES SDR13.6 X 100M","NOS","PE Pipes"],["PE280 630 16 11.8","DN630 S1 PE PIPE BLACK WITH CREAM STRIPES PN16 X 11.8M","LTH","PE Pipes"],["PE290 40 SDR11 150","DN40 S2 PE PIPE WITH YELLOW STRIPES SDR11 AS/NZS 4130 150MTRS","COIL","PE Pipes"],["PE290 50 SDR11 100","DN50 S2 PE PIPES WITH YELLOW STRIPES SDR11 AS/NZS 4130 100M","COIL","PE Pipes"],["PE290 63 SDR11 100","DN63 S2 PE PIPES WITH YELLOW STRIPES SDR11 AS/NZS 4130 100M","COIL","PE Pipes"],["PE295 110 SDR176 50","DN110 S2 PE PIPES WITH YELLOW STRIPES SDR17 AS/NZS 4130 50M","NOS","PE Pipes"],["PE295 32 SDR176 150","DN32 S2 PE PIPES WITH YELLOW STRIPES SDR17 AS/NZS 4130 150M","NOS","PE Pipes"],["PE295 63 SDR176 100","DN63 S2 PE PIPES WITH YELLOW STRIPES SDR17 AS/NZS 4130 100M","NOS","PE Pipes"],["PE300 110 50 ORG","DN110 POLY ORANGE ELECTRICAL DUCT X 50M","NOS","PE Pipes"],["PE300 160 10 11.8.O.B","DN160 S1 ORANGE/BLACK DOUBLE LAYER PE PIPE PN10 SDR 17 X 11.8M","COIL","PE Pipes"],["PE300 160 16 11.8","DN160 S1 A/ORANGE B/BLACK DOUBLE LAYER PE PIPE PN16 SDR11 X 11.8M","NOS","PE Pipes"],["PE300 225 16 11.8 BLK/ORG","DN225 Black/Orange Stripes PN16 11.8m","NOS","PE Pipes"],["PE32 125 150","DN32 SI BLACK PIPE WITH PURPLE STRIPES PN12.5 X 150M","COIL","PE Pipes"],["PE400 110 125 50 G.B","DN110 GREEN/BLACK DOUBLE LAYER PE PIPE PN12.5 SDR13.6 X 50M","NOS","PE Pipes"],["PE400 63 125 100 G.B","DN63 GREEN/BLACK DOUBLE LAYER PE PIPE PN12.5 SDR13.6 X 100M","NOS","PE Pipes"],["PE90 ASNZ 100","DN90 S1 PE PIPE WITH BROWN STRIPES PN16 AS/NZ 4130 100M","COIL","PE Pipes"]];
-var K={items:'stk_items_v2',cfg:'stk_cfg_v2',lists:'stk_lists_v3',docs:'stk_docs_v3',pin:'stk_pin_v3',seq:'stk_seq_v3',dev:'stk_dev_v3',lbl:'stk_lbl_v3'};
+/* SHA-256 + password scrambling (same steps as the Google Sheet script) */
+var SHA_K=[],SHA_H=[];
+(function(){var p=2,n=0;while(n<64){var ok=true;for(var d=2;d*d<=p;d++){if(p%d===0){ok=false;break;}}
+  if(ok){if(n<8)SHA_H[n]=(Math.pow(p,0.5)*4294967296)|0;SHA_K[n]=(Math.pow(p,1/3)*4294967296)|0;n++;}p++;}})();
+function sha256hex(str){
+  var u=unescape(encodeURIComponent(str)),b=[],i,j;for(i=0;i<u.length;i++)b.push(u.charCodeAt(i));
+  var len=b.length;b.push(0x80);while(b.length%64!==56)b.push(0);
+  var hi=Math.floor(len*8/4294967296),lo=(len*8)>>>0;
+  b.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+  var h=SHA_H.slice(),w=new Array(64);
+  for(var o=0;o<b.length;o+=64){
+    for(i=0;i<16;i++)w[i]=(b[o+i*4]<<24)|(b[o+i*4+1]<<16)|(b[o+i*4+2]<<8)|b[o+i*4+3];
+    for(i=16;i<64;i++){var a15=w[i-15],a2=w[i-2];
+      var s0=((a15>>>7)|(a15<<25))^((a15>>>18)|(a15<<14))^(a15>>>3);
+      var s1=((a2>>>17)|(a2<<15))^((a2>>>19)|(a2<<13))^(a2>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}
+    var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],Hh=h[7];
+    for(i=0;i<64;i++){
+      var S1=((E>>>6)|(E<<26))^((E>>>11)|(E<<21))^((E>>>25)|(E<<7));
+      var ch=(E&F)^(~E&G),t1=(Hh+S1+ch+SHA_K[i]+w[i])|0;
+      var S0=((A>>>2)|(A<<30))^((A>>>13)|(A<<19))^((A>>>22)|(A<<10));
+      var mj=(A&B)^(A&C)^(B&C),t2=(S0+mj)|0;
+      Hh=G;G=F;F=E;E=(D+t1)|0;D=C;C=B;B=A;A=(t1+t2)|0;}
+    h[0]=(h[0]+A)|0;h[1]=(h[1]+B)|0;h[2]=(h[2]+C)|0;h[3]=(h[3]+D)|0;h[4]=(h[4]+E)|0;h[5]=(h[5]+F)|0;h[6]=(h[6]+G)|0;h[7]=(h[7]+Hh)|0;}
+  var out='';for(i=0;i<8;i++)out+=('00000000'+(h[i]>>>0).toString(16)).slice(-8);return out;
+}
+var PW_ROUNDS=300;
+function hashPw(salt,pw){var h=sha256hex(salt+':'+pw);for(var i=0;i<PW_ROUNDS;i++)h=sha256hex(h+salt);return h;}
+
+var K={items:'stk_items_v2',cfg:'stk_cfg_v2',lists:'stk_lists_v4',docs:'stk_docs_v3',sess:'stk_sess_v4',seq:'stk_seq_v3',dev:'stk_dev_v3',lbl:'stk_lbl_v3'};
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var $=function(id){return document.getElementById(id);};
@@ -12905,10 +12952,14 @@ function toast(m){var t=$('toast');t.textContent=m;t.className='show';clearTimeo
 
 /* ---------- data ---------- */
 var items=load(K.items,null)||SAMPLE.map(function(r){return {code:r[0],desc:r[1],unit:r[2],cat:r[3]};});
-var lists=load(K.lists,null)||{people:[],checkers:[],locations:['Navutu']};
+var lists=load(K.lists,null)||{locations:[],users:[]};if(!lists.users)lists.users=[];if(!lists.locations)lists.locations=[];
+var sess=load(K.sess,null),memPw='';
+function saveSess(){save(K.sess,sess);}
+function isAdmin(){return !!sess&&sess.role==='admin';}
+function isCtrl(){return !!sess&&(sess.role==='admin'||sess.role==='controller');}
+function roleLabel(r){return r==='admin'?'Admin':r==='controller'?'Controller':'Counter';}
 var docs=load(K.docs,[]);
 var cfg=load(K.cfg,{url:'',key:''});
-var pinHash=load(K.pin,'');
 var dev=load(K.dev,'');
 if(!dev){var al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var z=0;z<3;z++)dev+=al.charAt(Math.floor(Math.random()*al.length));save(K.dev,dev);}
 function persist(){save(K.docs,docs);}
@@ -12931,21 +12982,29 @@ function newDoc(inspector,checker,location){
   var seq=load(K.seq,{}),ds=dateStr(),key=ds.replace(/-/g,'');
   seq[key]=(seq[key]||0)+1;save(K.seq,seq);
   var no='SC-'+key+'-'+dev+'-'+pad2(seq[key]);
-  var d={id:no,no:no,ts:Date.now(),date:ds,start:timeStr(),end:'',inspector:inspector,checker:checker,location:location,status:'open',counts:{},piles:{},boxes:{},snap:{}};
+  var d={id:no,no:no,ts:Date.now(),date:ds,start:timeStr(),end:'',inspector:inspector,checker:checker,location:location,status:'open',owner:sess?sess.username:'',counts:{},piles:{},boxes:{},snap:{}};
   docs.push(d);persist();return d;
 }
 function docById(id){for(var i=0;i<docs.length;i++)if(docs[i].id===id)return docs[i];return null;}
+function visibleDocs(){return docs.filter(function(d){return isCtrl()||!d.owner||(sess&&d.owner===sess.username);});}
 function renderHome(){
-  var s=docs.slice().sort(function(a,b){if(a.status!==b.status)return a.status==='open'?-1:1;return b.ts-a.ts;}),h='';
+  var s=visibleDocs().sort(function(a,b){if(a.status!==b.status)return a.status==='open'?-1:1;return b.ts-a.ts;}),h='';
   s.forEach(function(d){
-    var total=d.status==='open'?items.length:Object.keys(d.snap||{}).length||countedN(d);
+    var up=d.status==='closed'?(d.imported||d.remote?'':(d.uploaded?' · ✓ in Google Sheet':' · ⏳ not uploaded yet')):'';
     h+='<div class="doc" data-id="'+esc(d.id)+'"><div class="dn"><span>'+esc(d.no)+'</span><span class="chip '+d.status+'">'+(d.status==='open'?'Open – continue':'Closed – view')+'</span></div>'
      +'<div class="ds">'+esc(d.date)+' · '+esc(d.start)+(d.end?'–'+esc(d.end):'')+' · '+esc(d.location)+'</div>'
      +'<div class="ds">Counted by: '+esc(d.inspector)+(d.checker?' · Checked by: '+esc(d.checker):'')+'</div>'
-     +'<div class="ds">'+countedN(d)+' item(s) counted</div></div>';
+     +'<div class="ds">'+countedN(d)+' item(s) counted'+up+'</div></div>';
   });
   $('doclist').innerHTML=h||'<p class="empty">No counts yet. Tap “+ New count” to start.</p>';
 }
+function paintHome(){
+  $('who').textContent=sess?sess.name+' · '+roleLabel(sess.role):'';
+  $('masterbtn').hidden=!isCtrl();renderHome();
+}
+function showHome(){$('login').hidden=true;$('count').hidden=true;$('home').hidden=false;paintHome();}
+function showLogin(msg){$('home').hidden=true;$('count').hidden=true;$('login').hidden=false;$('lg_msg').textContent=msg||'';$('lg_p').value='';
+  var l=load(K.sess,null);if(l&&!$('lg_u').value)$('lg_u').value=l.username||'';}
 $('doclist').addEventListener('click',function(e){var c=e.target.closest('.doc');if(c){var d=docById(c.dataset.id);if(d)openDoc(d);}});
 
 var inCount=false;
@@ -12964,7 +13023,7 @@ function paintHeader(){
 }
 function goHome(){
   stopScan();closeDlg(true);cur=null;counts={};piles={};inCount=false;
-  $('count').hidden=true;$('home').hidden=false;renderHome();
+  $('count').hidden=true;$('home').hidden=false;paintHome();
 }
 $('back').addEventListener('click',goHome);
 function androidBack(){
@@ -12983,21 +13042,23 @@ function options(arr,sel,blank){var h=blank?'<option value="">'+esc(blank)+'</op
 
 /* new count */
 $('newdoc').addEventListener('click',function(){
-  if(!lists.people.length||!lists.locations.length){
-    showDlg('<h2>Set up first</h2><p>There are no names or locations yet. The admin must add them first (⚙ Admin, needs the PIN).</p><button id="d_admin">Open Admin</button><button class="o" id="d_x">Close</button>');
-    dq('#d_admin').onclick=function(){closeDlg();adminGate();};dq('#d_x').onclick=function(){closeDlg();};return;
+  if(!sess)return;
+  if(!lists.locations.length){
+    showDlg('<h2>No locations yet</h2><p>The admin must add locations first (Menu &gt; Locations), then tap Sync.</p><button class="o" id="d_x">Close</button>');
+    dq('#d_x').onclick=function(){closeDlg();};return;
   }
-  var now=new Date();
-  showDlg('<h2>New count</h2><label>Counted by (inspector)</label><select id="n_in">'+options(lists.people,'','Select name…')+'</select>'
-   +'<label>Checked by</label><select id="n_ch">'+options(lists.checkers,'','(none)')+'</select>'
+  var now=new Date(),seen={},others=[];
+  lists.users.forEach(function(u){if(u.username!==sess.username&&!seen[u.name]){seen[u.name]=1;others.push(u.name);}});
+  showDlg('<h2>New count</h2><label>Counted by</label><input type="text" id="n_in" value="'+esc(sess.name)+'" readonly>'
+   +'<label>Checked by</label><select id="n_ch">'+options(others,'','(none)')+'</select>'
    +'<label>Location</label><select id="n_lo">'+options(lists.locations,lists.locations[0])+'</select>'
    +'<div class="sm">Date '+dateStr(now)+' · Start time '+timeStr(now)+' · Document number is made automatically</div>'
    +'<button id="n_go">Start counting</button><button class="o" id="n_x">Cancel</button>');
   dq('#n_x').onclick=function(){closeDlg();};
   dq('#n_go').onclick=function(){
-    var a=dq('#n_in').value,c=dq('#n_ch').value,l=dq('#n_lo').value;
-    if(!a){toast('Choose who is counting');return;}if(!l){toast('Choose the location');return;}
-    closeDlg();openDoc(newDoc(a,c,l));toast('Count '+cur.no+' started');
+    var c=dq('#n_ch').value,l=dq('#n_lo').value;
+    if(!l){toast('Choose the location');return;}
+    closeDlg();openDoc(newDoc(sess.name,c,l));toast('Count '+cur.no+' started');
   };
 });
 
@@ -13062,6 +13123,7 @@ $('closedoc').addEventListener('click',function(){
   var left=items.length-n,msg=(left>0?left+' item(s) are not counted. ':'')+'Close this count? After closing you can only view it. You cannot change it.';
   if(!confirm(msg))return;
   cur.end=timeStr();cur.status='closed';snapDoc(cur);persist();paintHeader();render();toast('Count closed');
+  var cd=cur;uploadDoc(cd,true).then(function(ok){toast(ok?'Count closed and uploaded to the Google Sheet':'Count closed. It uploads when there is internet.');});
 });
 
 /* ---------- file saving ---------- */
@@ -13184,14 +13246,10 @@ function reportDlg(){
   dq('#r_x').onclick=function(){closeDlg();};
   var ex=dq('#r_ex');if(ex)ex.onclick=function(){snapDoc(d);saveFile(d.no+'.json',MIME.json,new TextEncoder().encode(JSON.stringify(d)),'share','Count file');};
   dq('#r_up').onclick=function(){
-    if(!checkDoc(d,true))return;
-    if(!cfg.url){toast('Admin must set the Google Sheet link first');return;}
+    if(d.status!=='closed'){toast('Close the count first, then upload');return;}
+    if(d.imported||d.remote){toast('This count came from another device');return;}
     var btn=dq('#r_up');btn.disabled=true;btn.textContent='Uploading…';
-    fetch(cfg.url,{method:'POST',body:JSON.stringify({key:cfg.key,head:HEAD,rows:rows(d)})})
-    .then(function(r){return r.json();})
-    .then(function(j){if(j&&j.ok){toast('Uploaded '+j.added+' rows to Google Sheet');}else{toast('Upload failed: '+((j&&j.error)||'unknown'));}})
-    .catch(function(){toast('Upload failed – check internet and the link');})
-    .then(function(){if(btn){btn.disabled=false;btn.textContent='Upload to Google Sheet';}});
+    uploadDoc(d,false).then(function(){var b=dq('#r_up');if(b){b.disabled=false;b.textContent='Upload to Google Sheet';}renderHome();});
   };
 }
 $('rep').addEventListener('click',reportDlg);
@@ -13237,20 +13295,41 @@ function masterPdf(sel){
   pdfFooter(pdf,'Master Count Sheet');return new Uint8Array(pdf.output('arraybuffer'));
 }
 $('masterbtn').addEventListener('click',function(){
+  if(!isCtrl())return;
+  var remote=[],localNos={};
   var closed=docs.filter(function(d){return d.status==='closed';}).sort(function(a,b){return b.ts-a.ts;});
-  var h='<h2>Master report</h2><div class="sm">Choose the closed counts to join into one Master Count Sheet.</div>';
-  if(!closed.length)h+='<p class="empty">No closed counts yet. Close a count first, or import a count file from another device.</p>';
-  closed.forEach(function(d,i){h+='<label class="chk"><input type="checkbox" data-id="'+esc(d.id)+'" checked><span>'+esc(d.no)+'<br><small>'+esc(d.date)+' · '+esc(d.location)+' · '+esc(d.inspector)+' · '+countedN(d)+' items</small></span></label>';});
-  h+='<div class="btns" style="margin-top:12px"><button id="m_xl">Download Excel</button><button id="m_pdf">Download PDF</button></div><div class="btns"><button class="o" id="m_xls">Share Excel</button><button class="o" id="m_pdfs">Share PDF</button></div>'
-   +'<button class="o" id="m_imp">Import count file from another device</button><button class="o" id="m_x">Close</button>';
-  showDlg(h);
-  function sel(){var a=[];Array.prototype.forEach.call($('dlgcard').querySelectorAll('input[type=checkbox]'),function(c){if(c.checked){var d=docById(c.dataset.id);if(d)a.push(d);}});a.sort(function(x,y){return x.ts-y.ts;});return a;}
-  function go(kind,mode){var s=sel();if(!s.length){toast('Choose at least one count');return;}
-    var nm='Master-Count-'+dateStr();
-    if(kind==='xl')saveFile(nm+'.xlsx',MIME.xlsx,masterXlsx(s),mode,'Excel file');else saveFile(nm+'.pdf',MIME.pdf,masterPdf(s),mode,'PDF file');}
-  dq('#m_xl').onclick=function(){go('xl','save');};dq('#m_pdf').onclick=function(){go('pdf','save');};
-  dq('#m_xls').onclick=function(){go('xl','share');};dq('#m_pdfs').onclick=function(){go('pdf','share');};
-  dq('#m_imp').onclick=function(){$('impdoc').click();};dq('#m_x').onclick=function(){closeDlg();};
+  closed.forEach(function(d){localNos[d.no]=1;});
+  function paint(){
+    var h='<h2>Master report</h2><div class="sm">Choose the closed counts to join into one Master Count Sheet.</div>';
+    h+='<button class="o" id="m_load">Load counts from the Google Sheet (all tablets)</button>';
+    if(!closed.length&&!remote.length)h+='<p class="empty">No closed counts yet.</p>';
+    closed.forEach(function(d){h+='<label class="chk"><input type="checkbox" data-id="'+esc(d.id)+'" data-src="local" checked><span>'+esc(d.no)+'<br><small>'+esc(d.date)+' · '+esc(d.location)+' · '+esc(d.inspector)+' · '+countedN(d)+' items</small></span></label>';});
+    remote.forEach(function(d){h+='<label class="chk"><input type="checkbox" data-id="'+esc(d.no)+'" data-src="remote" checked><span>'+esc(d.no)+' ☁<br><small>'+esc(d.date)+' · '+esc(d.location)+' · '+esc(d.inspector)+' · '+d.items+' items</small></span></label>';});
+    h+='<div class="btns" style="margin-top:12px"><button id="m_xl">Download Excel</button><button id="m_pdf">Download PDF</button></div><div class="btns"><button class="o" id="m_xls">Share Excel</button><button class="o" id="m_pdfs">Share PDF</button></div>'
+     +'<button class="o" id="m_imp">Import a count file from another device</button><button class="o" id="m_x">Close</button>';
+    showDlg(h);
+    dq('#m_x').onclick=function(){closeDlg();};dq('#m_imp').onclick=function(){$('impdoc').click();};
+    dq('#m_load').onclick=function(){
+      var b=dq('#m_load');b.disabled=true;b.textContent='Loading…';
+      api('listDocs').then(function(j){
+        if(!j.ok){toast(j.error);paint();return;}
+        remote=j.docs.filter(function(d){return !localNos[d.no];});
+        toast(remote.length?remote.length+' more count(s) found in the Sheet':'No other counts in the Sheet');paint();
+      },function(e){handleApiErr(e);paint();});
+    };
+    function pick(){var loc=[],ids=[];Array.prototype.forEach.call($('dlgcard').querySelectorAll('input[type=checkbox]'),function(c){if(!c.checked)return;if(c.dataset.src==='local'){var d=docById(c.dataset.id);if(d)loc.push(d);}else ids.push(c.dataset.id);});return {loc:loc,ids:ids};}
+    function go(kind,mode){
+      var s=pick();if(!s.loc.length&&!s.ids.length){toast('Choose at least one count');return;}
+      function build(list){list.sort(function(x,y){return x.ts-y.ts;});var nm='Master-Count-'+dateStr();
+        if(kind==='xl')saveFile(nm+'.xlsx',MIME.xlsx,masterXlsx(list),mode,'Excel file');else saveFile(nm+'.pdf',MIME.pdf,masterPdf(list),mode,'PDF file');}
+      if(!s.ids.length){build(s.loc);return;}
+      toast('Getting counts from the Google Sheet…');
+      api('getDocs',{ids:s.ids}).then(function(j){if(!j.ok){toast(j.error);return;}build(s.loc.concat(j.docs));},handleApiErr);
+    }
+    dq('#m_xl').onclick=function(){go('xl','save');};dq('#m_pdf').onclick=function(){go('pdf','save');};
+    dq('#m_xls').onclick=function(){go('xl','share');};dq('#m_pdfs').onclick=function(){go('pdf','share');};
+  }
+  paint();
 });
 $('impdoc').addEventListener('change',function(){
   var f=this.files[0],inp=this;if(!f)return;var fr=new FileReader();
@@ -13264,64 +13343,174 @@ $('impdoc').addEventListener('change',function(){
   fr.readAsText(f);inp.value='';
 });
 
-/* ---------- admin (PIN) ---------- */
-function hashPin(p){var h1=0xdeadbeef^7,h2=0x41c6ce57^7;p='stk'+p;for(var i=0,ch;i<p.length;i++){ch=p.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
-  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return String(4294967296*(2097151&h2)+(h1>>>0));}
-var unlockedUntil=0;
-function adminGate(){
-  if(Date.now()<unlockedUntil){adminMenu();return;}
-  if(!pinHash){
-    showDlg('<h2>Create admin PIN</h2><div class="sm">This PIN protects changes: names, locations, new items, labels, imports and settings. Choose 4 to 8 numbers.</div><label>New PIN</label><input type="password" inputmode="numeric" id="p1" maxlength="8" autocomplete="off"><label>Type it again</label><input type="password" inputmode="numeric" id="p2" maxlength="8" autocomplete="off"><div class="warn">Write the PIN down and keep it safe. If it is lost, the app data on this device must be cleared to reset it.</div><button id="p_ok">Save PIN</button><button class="o" id="p_x">Cancel</button>');
-    dq('#p_x').onclick=function(){closeDlg();};
-    dq('#p_ok').onclick=function(){var a=dq('#p1').value,b=dq('#p2').value;
-      if(!/^\d{4,8}$/.test(a)){toast('PIN must be 4 to 8 numbers');return;}if(a!==b){toast('The two PINs do not match');return;}
-      pinHash=hashPin(a);save(K.pin,pinHash);unlockedUntil=Date.now()+5*60000;toast('PIN saved');adminMenu();};
-    return;
-  }
-  showDlg('<h2>Admin PIN</h2><input type="password" inputmode="numeric" id="p1" maxlength="8" autocomplete="off" placeholder="Enter PIN"><button id="p_ok">Open</button><button class="o" id="p_x">Cancel</button>');
-  dq('#p_x').onclick=function(){closeDlg();};
-  var go=function(){if(hashPin(dq('#p1').value)===pinHash){unlockedUntil=Date.now()+5*60000;adminMenu();}else{toast('Wrong PIN');dq('#p1').value='';}};
-  dq('#p_ok').onclick=go;dq('#p1').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
-  setTimeout(function(){var el=dq('#p1');if(el)el.focus();},50);
+/* ---------- server talk, login, sync ---------- */
+function api(action,payload,noRetry){
+  if(!cfg.url)return Promise.reject({msg:'The server link is not set. Use Server settings.'});
+  var body=Object.assign({key:cfg.key,action:action,token:sess?sess.token:''},payload||{});
+  return fetch(cfg.url,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(j){
+    if(j&&j.error==='auth'){
+      if(!noRetry&&sess&&memPw)return silentLogin().then(function(){return api(action,payload,true);});
+      throw {auth:true,msg:'Please log in again'};
+    }
+    return j;
+  },function(e){if(e&&(e.auth||e.msg))throw e;throw {net:true,msg:'No internet, or the server link is wrong'};});
 }
-$('adminbtn').addEventListener('click',adminGate);
-function guard(fn){return function(){if(Date.now()<unlockedUntil)fn();else adminGate();};}
-function adminMenu(){
-  showDlg('<h2>Admin</h2><div class="menu">'
-   +'<button data-a="people">Counters (inspector names)</button><button data-a="checkers">Checkers (checked by)</button><button data-a="locations">Locations</button>'
-   +'<button data-a="additem">Add a new item</button><button data-a="labels">Print QR labels</button><button data-a="import">Import item list (Excel / CSV)</button>'
-   +'<button data-a="sheet">Google Sheet link &amp; code</button><button data-a="pin">Change PIN</button></div><button class="o" id="a_x">Close</button>');
-  dq('#a_x').onclick=function(){closeDlg();};
+function silentLogin(){
+  return api('login',{username:sess.username,password:memPw},true).then(function(j){
+    if(j&&j.ok){sess.token=j.token;sess.role=j.user.role;sess.name=j.user.name;saveSess();applyData(j.data);return;}
+    throw {auth:true,msg:'Please log in again'};
+  });
+}
+function handleApiErr(e){
+  if(e&&e.auth){sess=null;memPw='';saveSess();showLogin('Please log in again (internet needed).');return;}
+  toast((e&&e.msg)||'Something went wrong');
+}
+function applyData(data){
+  if(!data)return;
+  if(data.items&&data.items.length){docs.forEach(function(d){if(d.status==='open')snapDoc(d);});items=data.items;saveItems();persist();}
+  if(data.locations)lists.locations=data.locations;
+  if(data.users)lists.users=data.users;
+  saveLists();if(cur)render();
+}
+function uploadDoc(d,quiet){
+  if(!sess||!cfg.url)return Promise.resolve(false);
+  snapDoc(d);persist();
+  return api('upload',{doc:d}).then(function(j){
+    if(j&&j.ok){d.uploaded=true;persist();if(!quiet)toast(j.already?'Already in the Google Sheet':'Uploaded '+j.added+' rows to the Google Sheet');return true;}
+    if(!quiet)toast('Upload failed: '+((j&&j.error)||'unknown'));return false;
+  },function(e){if(!quiet)handleApiErr(e);else if(e&&e.auth)handleApiErr(e);return false;});
+}
+function uploadPending(quiet){
+  var list=docs.filter(function(d){return d.status==='closed'&&!d.uploaded&&!d.imported&&!d.remote;}),p=Promise.resolve(0);
+  list.forEach(function(d){p=p.then(function(n){return uploadDoc(d,true).then(function(ok){return n+(ok?1:0);});});});
+  return p.then(function(n){if(n&&!quiet)toast(n+' count(s) uploaded');renderHome();return n;});
+}
+function syncAll(quiet){
+  if(!cfg.url||!sess)return Promise.resolve();
+  return api('sync').then(function(j){
+    if(j&&j.ok){applyData(j.data);if(j.user&&(j.user.role!==sess.role||j.user.name!==sess.name)){sess.role=j.user.role;sess.name=j.user.name;saveSess();}paintHome();}
+    else if(!quiet)toast((j&&j.error)||'Sync failed');
+    return uploadPending(quiet);
+  }).then(function(){if(!quiet)toast('Synced');},function(e){if(!quiet||(e&&e.auth))handleApiErr(e);});
+}
+function loginOffline(u,p){
+  var k=u.toLowerCase(),f=null;lists.users.forEach(function(x){if(x.username.toLowerCase()===k)f=x;});
+  if(f&&hashPw(f.salt,p)===f.hash){sess={username:f.username,name:f.name,role:f.role,token:''};memPw=p;saveSess();showHome();toast('Logged in without internet');return true;}
+  return false;
+}
+function doLogin(){
+  var u=$('lg_u').value.trim(),p=$('lg_p').value;
+  if(!u||!p){$('lg_msg').textContent='Enter your username and password';return;}
+  if(!cfg.url){toast('Set the server link first');srvDlg();return;}
+  var b=$('lg_go');b.disabled=true;b.textContent='Logging in…';$('lg_msg').textContent='';
+  function done(){b.disabled=false;b.textContent='Log in';}
+  api('login',{username:u,password:p},true).then(function(j){
+    done();
+    if(!j.ok){$('lg_msg').textContent=j.error||'Login failed';return;}
+    sess={username:j.user.username,name:j.user.name,role:j.user.role,token:j.token};memPw=p;saveSess();applyData(j.data);showHome();
+    if(isAdmin()&&!(j.data.items||[]).length)toast('The Items tab in the Google Sheet is empty. Menu > Send this item list to the Google Sheet.');
+    uploadPending(true);
+  },function(e){
+    done();
+    if(e&&e.net&&loginOffline(u,p))return;
+    $('lg_msg').textContent=e&&e.net?'Could not reach the server. Check the internet and the server link. (Offline login only works for users who logged in on this device before.)':((e&&e.msg)||'Login failed');
+  });
+}
+$('lg_go').addEventListener('click',doLogin);
+$('lg_p').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+$('lg_srv').addEventListener('click',function(){srvDlg(false);});
+function logout(){
+  var n=docs.filter(function(d){return d.status==='closed'&&!d.uploaded&&!d.imported&&!d.remote;}).length;
+  if(!confirm((n?n+' closed count(s) are not uploaded yet. They stay on this device and upload after you log in with internet. ':'')+'Log out?'))return;
+  sess=null;memPw='';saveSess();closeDlg();showLogin();
+}
+function srvDlg(back){
+  showDlg('<h2>Server settings</h2><label>Google Sheet link (Apps Script web app URL)</label><input type="text" id="s_url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"><label>Access code</label><input type="password" id="s_key" autocomplete="off"><button id="s_test">Save and test</button><button class="o" id="s_x">Back</button>');
+  dq('#s_url').value=cfg.url;dq('#s_key').value=cfg.key;
+  dq('#s_x').onclick=function(){if(back)menuDlg();else closeDlg();};
+  dq('#s_test').onclick=function(){
+    cfg.url=dq('#s_url').value.trim();cfg.key=dq('#s_key').value.trim();save(K.cfg,cfg);
+    var b=dq('#s_test');b.disabled=true;b.textContent='Testing…';
+    api('ping',{},true).then(function(j){toast(j&&j.ok?'Connected. Settings saved.':((j&&j.error)||'Saved, but the server did not answer correctly'));},function(e){toast('Saved, but: '+((e&&e.msg)||'could not connect'));})
+     .then(function(){var x=dq('#s_test');if(x){x.disabled=false;x.textContent='Save and test';}});
+  };
+}
+
+/* ---------- menu (all users) and admin ---------- */
+function menuDlg(){
+  if(!sess)return;
+  var h='<h2>Menu</h2><div class="sm">Signed in as <b>'+esc(sess.name)+'</b> ('+roleLabel(sess.role)+')</div><div class="menu">'
+   +'<button data-a="sync">Sync now (items, names, uploads)</button><button data-a="mypw">Change my password</button>';
+  if(isAdmin())h+='<button data-a="users">Users &amp; passwords</button><button data-a="locations">Locations</button><button data-a="additem">Add a new item</button><button data-a="labels">Print QR labels</button><button data-a="import">Import item list (Excel / CSV)</button><button data-a="sendItems">Send this item list to the Google Sheet</button><button data-a="server">Server settings</button>';
+  h+='<button class="o" data-a="logout">Log out</button></div><button class="o" id="a_x">Close</button>';
+  showDlg(h);dq('#a_x').onclick=function(){closeDlg();};
   Array.prototype.forEach.call($('dlgcard').querySelectorAll('.menu button'),function(b){b.onclick=function(){var a=b.dataset.a;
-    if(a==='people')listEdit('people','Counters (inspector names)','Name');
-    else if(a==='checkers')listEdit('checkers','Checkers (checked by)','Name');
-    else if(a==='locations')listEdit('locations','Locations','Location');
+    if(a==='sync'){closeDlg();toast('Syncing…');syncAll(false);}
+    else if(a==='mypw')pwDlg();else if(a==='logout')logout();
+    else if(!isAdmin())return;
+    else if(a==='users')usersDlg();else if(a==='locations')locDlg();
     else if(a==='additem')addItemDlg();else if(a==='labels')labelDlg();
-    else if(a==='import')$('imp').click();else if(a==='sheet')sheetDlg();else if(a==='pin')pinChange();};});
+    else if(a==='import'){closeDlg();$('imp').click();}else if(a==='server')srvDlg(true);
+    else if(a==='sendItems'){if(confirm('Replace the Items tab in the Google Sheet with the '+items.length+' items on this device?')){closeDlg();sendItems();}}};});
 }
-function listEdit(key,title,ph){
+function adminMenu(){menuDlg();}
+function sendItems(){
+  toast('Sending items…');
+  return api('setItems',{items:items}).then(function(j){toast(j&&j.ok?j.count+' items saved in the Google Sheet':'Failed: '+((j&&j.error)||'unknown'));return j&&j.ok;},function(e){handleApiErr(e);return false;});
+}
+$('adminbtn').addEventListener('click',menuDlg);
+$('syncbtn').addEventListener('click',function(){toast('Syncing…');syncAll(false);});
+
+function pwDlg(){
+  showDlg('<h2>Change my password</h2><label>Old password</label><input type="password" id="w0" autocomplete="off"><label>New password (at least 6 characters)</label><input type="password" id="w1" autocomplete="off"><label>New password again</label><input type="password" id="w2" autocomplete="off"><button id="w_ok">Save password</button><button class="o" id="w_x">Back</button>');
+  dq('#w_x').onclick=menuDlg;
+  dq('#w_ok').onclick=function(){var o=dq('#w0').value,a=dq('#w1').value,b=dq('#w2').value;
+    if(a.length<6){toast('New password needs at least 6 characters');return;}if(a!==b){toast('The two new passwords do not match');return;}
+    api('changePassword',{oldPassword:o,newPassword:a}).then(function(j){if(j&&j.ok){memPw=a;toast('Password changed');syncAll(true);menuDlg();}else toast((j&&j.error)||'Failed');},handleApiErr);};
+}
+function usersDlg(){
+  showDlg('<h2>Users</h2><p class="empty">Loading…</p>');
+  api('listUsers').then(function(j){if(!j.ok){toast(j.error);menuDlg();return;}paint(j.users);},function(e){handleApiErr(e);if(!(e&&e.auth))menuDlg();});
+  function paint(us){
+    var h='<h2>Users</h2>';
+    us.forEach(function(u,i){h+='<div class="li"><span>'+esc(u.name)+'<br><small>'+esc(u.username)+' · '+roleLabel(u.role)+(u.active?'':' · <b>Not active</b>')+'</small></span><button class="ed" data-i="'+i+'">Edit</button></div>';});
+    h+='<button id="u_add">+ Add a user</button><button class="o" id="u_x">Back</button>';
+    showDlg(h);dq('#u_x').onclick=menuDlg;dq('#u_add').onclick=function(){userForm(null);};
+    Array.prototype.forEach.call($('dlgcard').querySelectorAll('.ed'),function(b){b.onclick=function(){userForm(us[Number(b.dataset.i)]);};});
+  }
+  function userForm(u){
+    var isNew=!u;
+    showDlg('<h2>'+(isNew?'Add a user':'Edit user')+'</h2>'
+     +'<label>Username (letters and numbers, no spaces)</label><input type="text" id="f_un" autocomplete="off" autocapitalize="none"'+(isNew?'':' readonly')+'>'
+     +'<label>Full name</label><input type="text" id="f_nm" autocomplete="off">'
+     +'<label>Role</label><select id="f_ro"><option value="counter">Counter – counts stock</option><option value="controller">Controller – counts and makes the Master report</option><option value="admin">Admin – everything</option></select>'
+     +(isNew?'<label>Password (at least 6 characters)</label><input type="text" id="f_pw" autocomplete="off">':'<label class="chk" style="border:0"><input type="checkbox" id="f_ac"><span>Active (can log in)</span></label>')
+     +'<button id="f_ok">'+(isNew?'Add user':'Save changes')+'</button>'
+     +(isNew?'':'<label>Reset password (type a new one)</label><input type="text" id="f_np" autocomplete="off" placeholder="New password"><button class="o" id="f_rp">Reset password</button>')
+     +'<button class="o" id="f_x">Back</button>');
+    dq('#f_x').onclick=usersDlg;
+    if(!isNew){dq('#f_un').value=u.username;dq('#f_nm').value=u.name;dq('#f_ro').value=u.role;dq('#f_ac').checked=u.active;}
+    dq('#f_ok').onclick=function(){
+      var p=isNew?api('addUser',{username:dq('#f_un').value.trim(),name:dq('#f_nm').value.trim(),role:dq('#f_ro').value,password:dq('#f_pw').value}):api('setUser',{username:u.username,name:dq('#f_nm').value.trim(),role:dq('#f_ro').value,active:dq('#f_ac').checked});
+      p.then(function(j){if(j&&j.ok){toast(isNew?'User added':'Saved');syncAll(true);usersDlg();}else toast((j&&j.error)||'Failed');},handleApiErr);
+    };
+    var rp=dq('#f_rp');if(rp)rp.onclick=function(){var np=dq('#f_np').value;if(np.length<6){toast('Password needs at least 6 characters');return;}
+      api('resetPassword',{username:u.username,password:np}).then(function(j){if(j&&j.ok){toast('Password reset. Tell '+u.name+' the new password.');syncAll(true);usersDlg();}else toast((j&&j.error)||'Failed');},handleApiErr);};
+  }
+}
+function locDlg(){
   function paint(){
-    var h='<h2>'+title+'</h2>';
-    if(!lists[key].length)h+='<p class="empty" style="margin:10px 0">None yet.</p>';
-    lists[key].forEach(function(n,i){h+='<div class="li"><span>'+esc(n)+'</span><button data-i="'+i+'" aria-label="Remove">×</button></div>';});
-    h+='<label>Add</label><div class="row2"><input type="text" id="le_in" placeholder="'+ph+'" autocomplete="off" style="flex:3"><button id="le_add" style="flex:1;margin-top:0">Add</button></div><button class="o" id="le_back">Back</button>';
-    showDlg(h);
-    dq('#le_back').onclick=adminMenu;
-    var add=function(){var v=dq('#le_in').value.trim();if(!v)return;if(lists[key].some(function(x){return x.toLowerCase()===v.toLowerCase();})){toast('Already in the list');return;}lists[key].push(v);saveLists();paint();var el=dq('#le_in');if(el)el.focus();};
+    var h='<h2>Locations</h2>';
+    if(!lists.locations.length)h+='<p class="empty" style="margin:10px 0">None yet.</p>';
+    lists.locations.forEach(function(n,i){h+='<div class="li"><span>'+esc(n)+'</span><button data-i="'+i+'" aria-label="Remove">×</button></div>';});
+    h+='<label>Add a location</label><div class="row2"><input type="text" id="le_in" placeholder="Location" autocomplete="off" style="flex:3"><button id="le_add" style="flex:1;margin-top:0">Add</button></div><button class="o" id="le_back">Back</button>';
+    showDlg(h);dq('#le_back').onclick=menuDlg;
+    function push(next){api('setLocations',{locations:next}).then(function(j){if(j&&j.ok){lists.locations=next;saveLists();paint();}else toast((j&&j.error)||'Failed');},handleApiErr);}
+    var add=function(){var v=dq('#le_in').value.trim();if(!v)return;if(lists.locations.some(function(x){return x.toLowerCase()===v.toLowerCase();})){toast('Already in the list');return;}push(lists.locations.concat([v]));};
     dq('#le_add').onclick=add;dq('#le_in').addEventListener('keydown',function(e){if(e.key==='Enter')add();});
-    Array.prototype.forEach.call($('dlgcard').querySelectorAll('.li button'),function(b){b.onclick=function(){var n=lists[key][Number(b.dataset.i)];if(!confirm('Remove “'+n+'” from the list? Old counts keep their name.'))return;lists[key].splice(Number(b.dataset.i),1);saveLists();paint();};});
+    Array.prototype.forEach.call($('dlgcard').querySelectorAll('.li button'),function(b){b.onclick=function(){var i=Number(b.dataset.i);if(!confirm('Remove “'+lists.locations[i]+'”? Old counts keep their location.'))return;var n=lists.locations.slice();n.splice(i,1);push(n);};});
   }
   paint();
-}
-function sheetDlg(){
-  showDlg('<h2>Google Sheet</h2><label>Google Sheet link (Apps Script web app URL)</label><input type="text" id="s_url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"><label>Access code</label><input type="password" id="s_key" autocomplete="off"><button id="s_ok">Save</button><button class="o" id="s_x">Back</button>');
-  dq('#s_url').value=cfg.url;dq('#s_key').value=cfg.key;dq('#s_x').onclick=adminMenu;
-  dq('#s_ok').onclick=function(){cfg.url=dq('#s_url').value.trim();cfg.key=dq('#s_key').value.trim();save(K.cfg,cfg);toast('Saved');adminMenu();};
-}
-function pinChange(){
-  showDlg('<h2>Change PIN</h2><label>New PIN (4 to 8 numbers)</label><input type="password" inputmode="numeric" id="p1" maxlength="8" autocomplete="off"><label>Type it again</label><input type="password" inputmode="numeric" id="p2" maxlength="8" autocomplete="off"><button id="p_ok">Save PIN</button><button class="o" id="p_x">Back</button>');
-  dq('#p_x').onclick=adminMenu;
-  dq('#p_ok').onclick=function(){var a=dq('#p1').value,b=dq('#p2').value;if(!/^\d{4,8}$/.test(a)){toast('PIN must be 4 to 8 numbers');return;}if(a!==b){toast('The two PINs do not match');return;}pinHash=hashPin(a);save(K.pin,pinHash);toast('PIN changed');adminMenu();};
 }
 
 /* add item */
@@ -13342,10 +13531,14 @@ function addItemDlg(){
     if(code.indexOf('#')>=0){toast('Item code cannot contain the # sign');return;}
     if(findIdx(code)>=0){toast('This item code already exists');return;}
     var it={code:code,desc:desc,unit:unit,cat:cat};if(pack)it.pack=pack;
-    var at=-1;items.forEach(function(x,ix){if(x.cat===cat)at=ix;});if(at>=0)items.splice(at+1,0,it);else items.push(it);
-    saveItems();renderHome();
-    showDlg('<h2>Item saved</h2><p><b>'+esc(code)+'</b><br>'+esc(desc)+'</p><button id="i_lab">Make QR label</button><button class="o" id="i_more">Add another item</button><button class="o" id="i_back">Back to Admin</button>');
-    dq('#i_lab').onclick=function(){labelDlg(code);};dq('#i_more').onclick=addItemDlg;dq('#i_back').onclick=adminMenu;
+    api('addItem',{item:it}).then(function(j){
+      if(!j||!j.ok){toast((j&&j.error)||'Could not save the item');return;}
+      var at=-1;items.forEach(function(x,ix){if(x.cat===cat)at=ix;});if(at>=0)items.splice(at+1,0,it);else items.push(it);
+      saveItems();renderHome();
+      itemSaved();
+    },handleApiErr);
+    function itemSaved(){showDlg('<h2>Item saved</h2><p><b>'+esc(code)+'</b><br>'+esc(desc)+'</p><button id="i_lab">Make QR label</button><button class="o" id="i_more">Add another item</button><button class="o" id="i_back">Back to Admin</button>');
+    dq('#i_lab').onclick=function(){labelDlg(code);};dq('#i_more').onclick=addItemDlg;dq('#i_back').onclick=adminMenu;}
   };
 }
 
@@ -13415,6 +13608,7 @@ $('imp').addEventListener('change',function(){
     if(!confirm('Replace the item list with '+list.length+' items? Counts already entered are kept.'))return;
     docs.forEach(function(d){if(d.status==='open')snapDoc(d);});
     items=list;saveItems();persist();if(cur)render();renderHome();toast(list.length+' items loaded');
+    if(isAdmin()&&cfg.url){api('setItems',{items:items}).then(function(j){toast(j&&j.ok?list.length+' items loaded and saved in the Google Sheet':'Loaded on this device, but not saved in the Sheet: '+((j&&j.error)||'unknown'));},function(e){toast('Loaded on this device only. '+((e&&e.msg)||''));});}
   }
   if(/\.xlsx?$/i.test(file.name)){var fr=new FileReader();fr.onload=function(){var u8=new Uint8Array(fr.result);
     if(u8[0]===0xFF&&u8[1]===0xFE){apply(parseCSV(new TextDecoder('utf-16le').decode(u8),'\t'));return;}
@@ -13488,7 +13682,9 @@ $('scanbtn').addEventListener('click',startScan);
 $('scanx').addEventListener('click',stopScan);
 $('manual').addEventListener('keydown',function(e){if(e.key==='Enter'){var c=this.value.trim();if(c&&handleCode(c))this.value='';}});
 $('manualgo').addEventListener('click',function(){var m=$('manual'),c=m.value.trim();if(c&&handleCode(c))m.value='';});
-renderHome();
-window.__stk={docs:function(){return docs;},items:function(){return items;},lists:function(){return lists;}};
+function boot(){if(sess){showHome();syncAll(true);}else showLogin();}
+window.addEventListener('online',function(){if(sess)syncAll(true);});
+boot();
+window.__stk={docs:function(){return docs;},items:function(){return items;},lists:function(){return lists;},sess:function(){return sess;}};
 })();
 </script></body></html>
